@@ -45,22 +45,16 @@ export default function AboutSection() {
 
   const workExperience = [
     {
-      position: 'Frontend Developer',
-      company: 'Micro Information Technology Services',
-      period: 'May 2025  - June 2025',
+      position: 'Software Engineer Intern',
+      company: 'EverUptime Technologies Private Limited',
+      period: 'Feb 2026  - Present',
       description: 'Built responsive websites using HTML, CSS, JS, and React for the diverse client needs. Focused on performance and modern UI.'
     },
     {
-      position: 'Java Developer',
+      position: 'Programming Intern',
       company: 'Technical Hub',
       period: 'Aug 2024 - Dec 2024',
-      description: 'Built Java applications using OOP, control structures, arrays, inheritance, and interfaces. Developed reusable modules and handled strings and exceptions.'
-    },
-    {
-      position: 'Frontend Developer',
-      company: 'Edunet Foundation',
-      period: 'June 2024 - July 2024',
-      description: 'Designed responsive web interfaces using HTML, CSS, and JavaScript. Collaborated via Git & GitHub to deploy user-friendly projects.'
+      description: 'Completed a Programming Internship with hands-on experience in Java development. Utilized OOP concepts such as inheritance, polymorphism, and interfaces to design modular and maintainable applications. Applied control structures, arrays, and string manipulation for problem-solving, and implemented exception handling to build robust and error-free programs.'
     }
   ];
 
