@@ -1,6 +1,6 @@
 
 import Button from '../../../components/base/Button';
-import Profile from '../../../Images/Profile.jpg';
+import Profile from '../../../Images/Image.jpeg';
 import resume from '../../portfolio/components/Ayyappareddynandipati_Resume.pdf';
 
 export default function HeroSection() {
@@ -69,7 +69,8 @@ export default function HeroSection() {
                   <img 
                     src={Profile}
                     alt="Alex Johnson - Web Developer"
-                    className="w-full h-full object-cover object-top"
+                    className="block w-full h-full object-cover"
+                    style={{ objectPosition: '40% 45%' }}
                   />
                 </div>
               </div>
