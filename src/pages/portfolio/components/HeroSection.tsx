@@ -57,7 +57,7 @@ export default function HeroSection() {
                 <div className="w-full h-full rounded-full overflow-hidden bg-white">
                   <img
                     src={Profile}
-                    alt="Alex Johnson - Web Developer"
+                    alt="Ayyappa Reddy Nandipati - Full Stack Developer"
                     className="block w-full h-full object-cover"
                     style={{ objectPosition: '40% 45%' }}
                   />
