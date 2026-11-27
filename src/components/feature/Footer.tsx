@@ -1,4 +1,3 @@
-
 export default function Footer() {
   const currentYear = new Date().getFullYear();
 
@@ -14,13 +13,13 @@ export default function Footer() {
     { name: 'About', href: 'about' },
     { name: 'Certifications', href: 'certifications' },
     { name: 'Projects', href: 'projects' },
-    { name: 'Contact', href: 'contact' }
+    { name: 'Contact', href: 'contact' },
   ];
 
   const socialLinks = [
     { icon: 'ri-github-line', href: 'https://github.com/ayyappareddynandipati', label: 'GitHub' },
     { icon: 'ri-linkedin-line', href: 'https://www.linkedin.com/in/ayyappareddynandipati/', label: 'LinkedIn' },
-    { icon: 'ri-mail-line', href: 'mailto:ayyappareddynandipati@gmail.com', label: 'Email' }
+    { icon: 'ri-mail-line', href: 'mailto:ayyappareddynandipati@gmail.com', label: 'Email' },
   ];
 
   return (
@@ -39,8 +38,8 @@ export default function Footer() {
                 <a
                   key={index}
                   href={social.href}
-                      target="_blank" // 👈 open in new tab
-    rel="noopener noreferrer" // 👈 secure external link
+                  target="_blank" // 👈 open in new tab
+                  rel="noopener noreferrer" // 👈 secure external link
                   className="w-10 h-10 bg-gray-800 dark:bg-gray-900 rounded-full flex items-center justify-center text-gray-400 hover:bg-blue-600 hover:text-white transition-colors cursor-pointer"
                   title={social.label}
                 >
@@ -49,13 +48,13 @@ export default function Footer() {
               ))}
             </div>
           </div>
-          
+
           <div>
             <h3 className="text-lg font-semibold mb-6">Quick Links</h3>
             <ul className="space-y-3">
               {quickLinks.map((link, index) => (
                 <li key={index}>
-                  <button 
+                  <button
                     onClick={() => scrollToSection(link.href)}
                     className="text-gray-300 hover:text-white transition-colors cursor-pointer"
                   >
@@ -65,7 +64,7 @@ export default function Footer() {
               ))}
             </ul>
           </div>
-          
+
           <div>
             <h3 className="text-lg font-semibold mb-6">Get In Touch</h3>
             <div className="space-y-3">
@@ -84,12 +83,9 @@ export default function Footer() {
             </div>
           </div>
         </div>
-        
-        <div className="border-t border-gray-800 mt-12 pt-8 text-center">
-<p className="text-gray-400 font-bold">
-  © {currentYear} Ayyappa Reddy. All rights reserved.
-</p>
 
+        <div className="border-t border-gray-800 mt-12 pt-8 text-center">
+          <p className="text-gray-400 font-bold">© {currentYear} Ayyappa Reddy. All rights reserved.</p>
         </div>
       </div>
     </footer>
