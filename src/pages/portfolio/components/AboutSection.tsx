@@ -5,7 +5,7 @@ export default function AboutSection() {
     { number: '1', label: 'Years Experience' },
     { number: '10+', label: 'Projects Completed' },
     { number: '10+', label: 'Happy Clients' },
-    { number: '24/7', label: 'Support' }
+    { number: '24/7', label: 'Support' },
   ];
 
   const skillCategories = [
@@ -15,7 +15,7 @@ export default function AboutSection() {
       color: 'text-blue-600',
       bgColor: 'bg-blue-50 dark:bg-blue-900/20',
       borderColor: 'border-blue-200 dark:border-blue-700',
-      skills: ['HTML5' , 'CSS3', 'JavaScript (ES6+)', 'React.js']
+      skills: ['HTML5', 'CSS3', 'JavaScript (ES6+)', 'React.js'],
     },
     {
       title: 'Programming Languages',
@@ -23,7 +23,7 @@ export default function AboutSection() {
       color: 'text-purple-600',
       bgColor: 'bg-purple-50 dark:bg-purple-900/20',
       borderColor: 'border-purple-200 dark:border-purple-700',
-      skills: ['C', 'C++', 'Java', 'Python']
+      skills: ['C', 'C++', 'Java', 'Python'],
     },
     {
       title: 'Tools & Platforms',
@@ -31,7 +31,7 @@ export default function AboutSection() {
       color: 'text-green-600',
       bgColor: 'bg-green-50 dark:bg-green-900/20',
       borderColor: 'border-green-200 dark:border-green-700',
-      skills: ['Git', 'GitHub', 'VS Code', 'ServiceNow','Automation']
+      skills: ['Git', 'GitHub', 'VS Code', 'ServiceNow', 'Automation'],
     },
     {
       title: 'Computer Science Fundamentals',
@@ -39,8 +39,14 @@ export default function AboutSection() {
       color: 'text-orange-600',
       bgColor: 'bg-orange-50 dark:bg-orange-900/20',
       borderColor: 'border-orange-200 dark:border-orange-700',
-      skills: ['Data Structures & Algorithms', 'Object-Oriented Programming (OOP)', 'Operating Systems Basics', 'Networking Fundamentals','SQL'] //, 'DBMS Concepts'
-    }
+      skills: [
+        'Data Structures & Algorithms',
+        'Object-Oriented Programming (OOP)',
+        'Operating Systems Basics',
+        'Networking Fundamentals',
+        'SQL',
+      ], //, 'DBMS Concepts'
+    },
   ];
 
   const workExperience = [
@@ -48,14 +54,16 @@ export default function AboutSection() {
       position: 'Software Engineer Intern',
       company: 'EverUptime Technologies Private Limited',
       period: 'Feb 2026  - Present',
-      description: 'Built responsive websites using HTML, CSS, JS, and React for the diverse client needs. Focused on performance and modern UI.'
+      description:
+        'Built responsive websites using HTML, CSS, JS, and React for the diverse client needs. Focused on performance and modern UI.',
     },
     {
       position: 'Programming Intern',
       company: 'Technical Hub',
       period: 'Aug 2024 - Dec 2024',
-      description: 'Completed a Programming Internship with hands-on experience in Java development. Utilized OOP concepts such as inheritance, polymorphism, and interfaces to design modular and maintainable applications. Applied control structures, arrays, and string manipulation for problem-solving, and implemented exception handling to build robust and error-free programs.'
-    }
+      description:
+        'Completed a Programming Internship with hands-on experience in Java development. Utilized OOP concepts such as inheritance, polymorphism, and interfaces to design modular and maintainable applications. Applied control structures, arrays, and string manipulation for problem-solving, and implemented exception handling to build robust and error-free programs.',
+    },
   ];
 
   const education = [
@@ -63,20 +71,23 @@ export default function AboutSection() {
       degree: 'Bachelor of Technology in Information Technology',
       institution: 'Aditya Engineering College',
       period: '2022 – 2026',
-      details: 'Pursuing B.Tech with a strong foundation in Web Development, Data Structures, Algorithms, and Software Engineering. Actively involved in tech clubs and hands-on projects.'
+      details:
+        'Pursuing B.Tech with a strong foundation in Web Development, Data Structures, Algorithms, and Software Engineering. Actively involved in tech clubs and hands-on projects.',
     },
     {
       degree: 'Intermediate (MPC)',
       institution: 'NRI Junior College',
       period: '2020 – 2022',
-      details: 'Completed Intermediate education with a focus on Mathematics, Physics, and Chemistry (MPC stream). Built strong analytical and problem-solving skills.'
+      details:
+        'Completed Intermediate education with a focus on Mathematics, Physics, and Chemistry (MPC stream). Built strong analytical and problem-solving skills.',
     },
     {
       degree: 'Secondary Education (Class 10)',
       institution: 'Scholars School',
       period: '2019 - 2020',
-      details: 'Completed Class 10 with strong academic performance, focusing on core subjects like Science, Mathematics, and English.'
-    }
+      details:
+        'Completed Class 10 with strong academic performance, focusing on core subjects like Science, Mathematics, and English.',
+    },
   ];
 
   return (
@@ -88,29 +99,35 @@ export default function AboutSection() {
             Web & ServiceNow Dev building clean, user-first solutions.
           </p>
         </div>
-        
+
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
           <div>
-            <img 
-              src = {Profile}
+            <img
+              src={Profile}
               alt="Developer Workspace"
               className="w-full rounded-2xl shadow-2xl object-cover object-top"
             />
           </div>
-          
+
           <div>
             <h3 className="text-3xl font-bold text-gray-900 dark:text-white mb-6">
               Creating Digital Solutions That Matter
             </h3>
             <p className="text-lg text-gray-600 dark:text-gray-300 mb-6 leading-relaxed">
-            I'm a dedicated Frontend Developer with practical experience gained through internships, where I crafted responsive, user-centric websites using HTML, CSS, JavaScript, and React. I thrive on turning ideas into clean, efficient, and visually engaging web solutions.
+              I'm a dedicated Frontend Developer with practical experience gained through internships, where I crafted
+              responsive, user-centric websites using HTML, CSS, JavaScript, and React. I thrive on turning ideas into
+              clean, efficient, and visually engaging web solutions.
             </p>
             <p className="text-lg text-gray-600 dark:text-gray-300 mb-8 leading-relaxed">
-            Outside of coding, I enjoy exploring emerging technologies, contributing to open-source, and sharing insights with the developer community. I believe in writing maintainable code and keeping pace with modern trends.
-           <br /><br />
-            I'm also diving into ServiceNow development, aiming to build smart automation and workflow solutions for enterprises. I value teamwork, continuous learning, and pushing the boundaries of what web technologies can do.
+              Outside of coding, I enjoy exploring emerging technologies, contributing to open-source, and sharing
+              insights with the developer community. I believe in writing maintainable code and keeping pace with modern
+              trends.
+              <br />
+              <br />
+              I'm also diving into ServiceNow development, aiming to build smart automation and workflow solutions for
+              enterprises. I value teamwork, continuous learning, and pushing the boundaries of what web technologies
+              can do.
             </p>
-
           </div>
         </div>
 
@@ -121,28 +138,24 @@ export default function AboutSection() {
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {skillCategories.map((category, index) => (
-              <div 
-                key={index} 
+              <div
+                key={index}
                 className={`${category.bgColor} ${category.borderColor} border-2 rounded-2xl p-6 hover:shadow-lg transition-all duration-300`}
               >
                 <div className="flex items-center mb-4">
                   <div className={`w-10 h-10 flex items-center justify-center ${category.color} mr-4`}>
                     <i className={`${category.icon} text-2xl`}></i>
                   </div>
-                  <h4 className={`text-xl font-bold ${category.color}`}>
-                    {category.title}
-                  </h4>
+                  <h4 className={`text-xl font-bold ${category.color}`}>{category.title}</h4>
                 </div>
                 <div className="space-y-3">
                   {category.skills.map((skill, skillIndex) => (
-                    <div 
-                      key={skillIndex} 
+                    <div
+                      key={skillIndex}
                       className="flex items-center bg-white dark:bg-gray-800 rounded-lg p-3 shadow-sm"
                     >
                       <div className={`w-2 h-2 ${category.color.replace('text-', 'bg-')} rounded-full mr-3`}></div>
-                      <span className="text-gray-700 dark:text-gray-300 font-medium">
-                        {skill}
-                      </span>
+                      <span className="text-gray-700 dark:text-gray-300 font-medium">{skill}</span>
                     </div>
                   ))}
                 </div>
@@ -150,7 +163,7 @@ export default function AboutSection() {
             ))}
           </div>
         </div>
-        
+
         {/* Work Experience and Education Section */}
         <div className="mt-20 grid grid-cols-1 lg:grid-cols-2 gap-16">
           {/* Work Experience */}
@@ -179,7 +192,7 @@ export default function AboutSection() {
               ))}
             </div>
           </div>
-          
+
           {/* Education */}
           <div>
             <h3 className="text-3xl font-bold text-gray-900 dark:text-white mb-8 flex items-center">
@@ -207,7 +220,7 @@ export default function AboutSection() {
             </div>
           </div>
         </div>
-        
+
         <div className="mt-20">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             {stats.map((stat, index) => (

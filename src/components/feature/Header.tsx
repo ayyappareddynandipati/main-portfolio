@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from 'react';
 import { useTheme } from '../../hooks/useTheme';
 import './Header.css';
@@ -41,41 +40,26 @@ export default function Header() {
             </div>
             <span className="brand-text">Ayyappa Reddy</span>
           </div>
-          
+
           {/* Desktop Navigation */}
           <div className="nav-menu">
-            <button 
-              onClick={() => scrollToSection('home')}
-              className="nav-link"
-            >
+            <button onClick={() => scrollToSection('home')} className="nav-link">
               Home
             </button>
-            <button 
-              onClick={() => scrollToSection('about')}
-              className="nav-link"
-            >
+            <button onClick={() => scrollToSection('about')} className="nav-link">
               About
             </button>
-            <button 
-              onClick={() => scrollToSection('projects')}
-              className="nav-link"
-            >
+            <button onClick={() => scrollToSection('projects')} className="nav-link">
               Projects
             </button>
-            <button 
-              onClick={() => scrollToSection('certifications')}
-              className="nav-link"
-            >
+            <button onClick={() => scrollToSection('certifications')} className="nav-link">
               Certifications
             </button>
-            <button 
-              onClick={() => scrollToSection('contact')}
-              className="nav-link"
-            >
+            <button onClick={() => scrollToSection('contact')} className="nav-link">
               Contact
             </button>
           </div>
-          
+
           {/* Right Side Actions */}
           <div className="nav-actions">
             <button
@@ -83,15 +67,13 @@ export default function Header() {
               className="theme-toggle"
               title={isDarkMode ? 'Switch to light mode' : 'Switch to dark mode'}
             >
-              <span className="theme-icon">
-                {isDarkMode ? '☀️' : '🌙'}
-              </span>
+              <span className="theme-icon">{isDarkMode ? '☀️' : '🌙'}</span>
             </button>
             <button onClick={handleContactClick} className="hire-btn">
               Hire Me
             </button>
           </div>
-          
+
           {/* Mobile Menu Button */}
           <div className="mobile-controls">
             <button
@@ -99,14 +81,9 @@ export default function Header() {
               className="theme-toggle mobile-theme"
               title={isDarkMode ? 'Switch to light mode' : 'Switch to dark mode'}
             >
-              <span className="theme-icon">
-                {isDarkMode ? '☀️' : '🌙'}
-              </span>
+              <span className="theme-icon">{isDarkMode ? '☀️' : '🌙'}</span>
             </button>
-            <button 
-              className="mobile-menu-btn"
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
-            >
+            <button className="mobile-menu-btn" onClick={() => setIsMenuOpen(!isMenuOpen)}>
               <span className={`hamburger ${isMenuOpen ? 'active' : ''}`}>
                 <span></span>
                 <span></span>
@@ -115,7 +92,7 @@ export default function Header() {
             </button>
           </div>
         </div>
-        
+
         {/* Mobile Navigation */}
         <div className={`mobile-menu ${isMenuOpen ? 'active' : ''}`}>
           <div className="mobile-menu-content">

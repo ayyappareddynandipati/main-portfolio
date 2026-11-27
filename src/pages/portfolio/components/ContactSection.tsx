@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 
 export default function ContactSection() {
@@ -6,7 +5,7 @@ export default function ContactSection() {
     name: '',
     email: '',
     subject: '',
-    message: ''
+    message: '',
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
@@ -18,9 +17,9 @@ export default function ContactSection() {
       return;
     }
 
-    setFormData(prev => ({ 
+    setFormData((prev) => ({
       ...prev,
-      [name]: value
+      [name]: value,
     }));
   };
 
@@ -45,34 +44,33 @@ export default function ContactSection() {
       icon: 'ri-mail-line',
       label: 'Email',
       value: 'ayyappareddynandipati@gmail.com',
-      href: 'mailto:ayyappareddynandipati@gmail.com'
+      href: 'mailto:ayyappareddynandipati@gmail.com',
     },
     {
       icon: 'ri-phone-line',
       label: 'Phone',
       value: '+91 76720 53063',
-      href: 'tel:+917672053063'
+      href: 'tel:+917672053063',
     },
     {
       icon: 'ri-whatsapp-line',
       label: 'WhatsApp',
       value: '+91 76720 53063',
-      href: 'https://wa.me/917672053063?text=Hi%20Ayyappa Reddy%2C%20I%20visited%20your%20portfolio%20and%20wanted%20to%20connect%21'
+      href: 'https://wa.me/917672053063?text=Hi%20Ayyappa Reddy%2C%20I%20visited%20your%20portfolio%20and%20wanted%20to%20connect%21',
     },
     {
       icon: 'ri-map-pin-line',
       label: 'Location',
       value: 'Piduguralla , Andhra Pradesh',
-      href: 'https://www.google.com/maps/search/?api=1&query=Piduguralla'
-    }
+      href: 'https://www.google.com/maps/search/?api=1&query=Piduguralla',
+    },
   ];
 
-const socialLinks = [
-  { icon: 'ri-github-line', href: 'https://github.com/ayyappareddynandipati', label: 'GitHub' },
-  { icon: 'ri-linkedin-line', href: 'https://www.linkedin.com/ayyappareddynandipati', label: 'LinkedIn' },
-  { icon: 'ri-instagram-line', href: 'https://www.instagram.com/ayyappareddynandipati', label: 'Instagram' }
-];
-
+  const socialLinks = [
+    { icon: 'ri-github-line', href: 'https://github.com/ayyappareddynandipati', label: 'GitHub' },
+    { icon: 'ri-linkedin-line', href: 'https://www.linkedin.com/ayyappareddynandipati', label: 'LinkedIn' },
+    { icon: 'ri-instagram-line', href: 'https://www.instagram.com/ayyappareddynandipati', label: 'Instagram' },
+  ];
 
   return (
     <section id="contact" className="py-20 bg-white dark:bg-gray-800">
@@ -88,9 +86,8 @@ const socialLinks = [
           <div>
             <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">Let's Talk</h3>
             <p className="text-gray-600 dark:text-gray-300 mb-8 leading-relaxed">
-              I'm always open to discussing new opportunities, creative projects, or 
-              potential collaborations. Feel free to reach out if you have any questions 
-              or just want to say hello!
+              I'm always open to discussing new opportunities, creative projects, or potential collaborations. Feel free
+              to reach out if you have any questions or just want to say hello!
             </p>
 
             <div className="space-y-6">
@@ -101,8 +98,8 @@ const socialLinks = [
                   </div>
                   <div>
                     <p className="text-sm text-gray-500 dark:text-gray-400">{item.label}</p>
-                    <a 
-                      href={item.href} 
+                    <a
+                      href={item.href}
                       target={item.label === 'Location' || item.label === 'WhatsApp' ? '_blank' : '_self'}
                       rel={item.label === 'Location' || item.label === 'WhatsApp' ? 'noopener noreferrer' : undefined}
                       className="text-gray-900 dark:text-white font-medium hover:text-blue-600 dark:hover:text-blue-400 transition-colors cursor-pointer inline-flex items-center group"
@@ -137,13 +134,13 @@ const socialLinks = [
           </div>
 
           <div className="bg-gray-50 dark:bg-gray-900 rounded-2xl p-8">
-          <form
-            id="contact-form"
-            onSubmit={handleSubmit}
-            action="https://api.web3forms.com/submit"
-            method="POST"
-            className="space-y-6"
-          >
+            <form
+              id="contact-form"
+              onSubmit={handleSubmit}
+              action="https://api.web3forms.com/submit"
+              method="POST"
+              className="space-y-6"
+            >
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
                   <label htmlFor="name" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">

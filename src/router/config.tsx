@@ -1,15 +1,14 @@
-
-import type { RouteObject } from "react-router-dom";
-import NotFound from "../pages/NotFound";
-import Portfolio from "../pages/portfolio/page";
+import type { RouteObject } from 'react-router-dom';
+import NotFound from '../pages/NotFound';
+import Portfolio from '../pages/portfolio/page';
 
 const routes: RouteObject[] = [
   {
-    path: "/",
+    path: '/',
     element: <Portfolio />,
   },
   {
-    path: "*",
+    path: '*',
     element: <NotFound />,
   },
 ];
