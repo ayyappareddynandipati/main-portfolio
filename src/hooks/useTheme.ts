@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from 'react';
 
 export const useTheme = () => {
@@ -24,11 +23,11 @@ export const useTheme = () => {
   }, [isDarkMode]);
 
   const toggleTheme = () => {
-    setIsDarkMode(prev => !prev);
+    setIsDarkMode((prev) => !prev);
   };
 
   return {
     isDarkMode,
-    toggleTheme
+    toggleTheme,
   };
 };
