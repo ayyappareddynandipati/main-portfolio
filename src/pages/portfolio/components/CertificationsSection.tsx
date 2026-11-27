@@ -16,8 +16,8 @@ export default function CertificationsSection() {
       date: '2025',
       credentialId: '27132584',
       image: csaimg,
-      skills: ['User & Role Management' , 'Platform Configuration' , 'Process Automation' , 'ITSM Modules'],
-      verifyLink : CSACertificate
+      skills: ['User & Role Management', 'Platform Configuration', 'Process Automation', 'ITSM Modules'],
+      verifyLink: CSACertificate,
     },
     {
       name: 'ServiceNow Certified Application Developer',
@@ -26,16 +26,22 @@ export default function CertificationsSection() {
       credentialId: '27159946',
       image: cadimg,
       skills: ['App Development', 'Scripted Automation', 'Custom UI Design', 'Data Modeling'],
-      verifyLink : CADCertificate
+      verifyLink: CADCertificate,
     },
     {
       name: 'IT Specialist: HTML & CSS',
       issuer: 'Pearson VUE',
       date: '2023',
       credentialId: 'wXLHV-48eR',
-      image: 'https://images.credly.com/size/680x680/images/e2dc688d-de61-44a5-81af-ee96f117a211/ITS-Badges_HTML-and-CSS_1200px.png',
-      skills: ['Semantic HTML5', 'Advanced CSS Styling & Layouts' , 'Responsive Web Design', 'Cross-Browser Compatibility'],
-      verifyLink : HTMLCSSCertificate
+      image:
+        'https://images.credly.com/size/680x680/images/e2dc688d-de61-44a5-81af-ee96f117a211/ITS-Badges_HTML-and-CSS_1200px.png',
+      skills: [
+        'Semantic HTML5',
+        'Advanced CSS Styling & Layouts',
+        'Responsive Web Design',
+        'Cross-Browser Compatibility',
+      ],
+      verifyLink: HTMLCSSCertificate,
     },
     {
       name: 'IT Specialist: Java',
@@ -43,9 +49,15 @@ export default function CertificationsSection() {
       date: '2025',
       credentialId: 'wLm4B-H9sk',
       //image: 'https://readdy.ai/api/search-image?query=MongoDB%20database%20developer%20certification%20badge%2C%20official%20MongoDB%20certification%20logo%2C%20NoSQL%20database%20credential%2C%20green%20and%20black%20colors%2C%20professional%20tech%20certificate&width=200&height=200&seq=mongo-cert&orientation=squarish',
-      image: 'https://images.credly.com/size/680x680/images/2210b6fe-0eda-415a-8aba-6c1400566728/ITS-Badges_Java_1200px.png',
-      skills: ['Core Syntax & Control', 'OOP: Classes & Interfaces', 'Exception Handling Basics', 'Strings & Array Manipulation'],
-       verifyLink: JavaCertificate
+      image:
+        'https://images.credly.com/size/680x680/images/2210b6fe-0eda-415a-8aba-6c1400566728/ITS-Badges_Java_1200px.png',
+      skills: [
+        'Core Syntax & Control',
+        'OOP: Classes & Interfaces',
+        'Exception Handling Basics',
+        'Strings & Array Manipulation',
+      ],
+      verifyLink: JavaCertificate,
     },
     {
       name: 'IT Specialist: Python',
@@ -53,8 +65,8 @@ export default function CertificationsSection() {
       date: '2023',
       credentialId: '6uXE-DwV5',
       image: 'https://images.credly.com/images/3c4602d8-832e-4a24-b42d-00359ce746f7/ITS-Badges_Python_1200px.png',
-      skills: ['Programming & Control' , 'Object Oriented Programming', 'Modules & Function', 'Exception Handling'],
-      verifyLink : PythonCertificate
+      skills: ['Programming & Control', 'Object Oriented Programming', 'Modules & Function', 'Exception Handling'],
+      verifyLink: PythonCertificate,
     },
     {
       name: 'RedHat Certified System Administrator',
@@ -63,8 +75,8 @@ export default function CertificationsSection() {
       credentialId: 'CKA-2023-890',
       image: rhcsaimg,
       skills: ['Linux Administration', 'Storage Management', 'Network Configuration', 'Red Hat Enterprise Linux'],
-      verifyLink: RHCSACertificate
-    }
+      verifyLink: RHCSACertificate,
+    },
   ];
 
   return (
@@ -76,17 +88,16 @@ export default function CertificationsSection() {
             Industry-recognized certifications that validate my expertise in modern technologies
           </p>
         </div>
-        
+
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {certifications.map((cert, index) => (
-            <div key={index} className="bg-white dark:bg-gray-900 rounded-2xl shadow-lg border border-gray-100 dark:border-gray-700 p-6 hover:shadow-xl transition-shadow group">
+            <div
+              key={index}
+              className="bg-white dark:bg-gray-900 rounded-2xl shadow-lg border border-gray-100 dark:border-gray-700 p-6 hover:shadow-xl transition-shadow group"
+            >
               <div className="text-center mb-6">
                 <div className="w-20 h-20 mx-auto mb-4 rounded-full overflow-hidden bg-gray-100 dark:bg-gray-800 flex items-center justify-center">
-                  <img 
-                    src={cert.image}
-                    alt={cert.name}
-                    className="w-16 h-16 object-cover"
-                  />
+                  <img src={cert.image} alt={cert.name} className="w-16 h-16 object-cover" />
                 </div>
                 <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2 group-hover:text-blue-600 transition-colors">
                   {cert.name}
@@ -103,12 +114,12 @@ export default function CertificationsSection() {
                   ID: {cert.credentialId}
                 </div>
               </div>
-              
+
               <div className="space-y-3">
                 <h4 className="font-semibold text-gray-900 dark:text-white text-sm">Key Skills:</h4>
                 <div className="flex flex-wrap gap-2">
                   {cert.skills.map((skill, skillIndex) => (
-                    <span 
+                    <span
                       key={skillIndex}
                       className="px-3 py-1 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 rounded-full text-xs font-medium"
                     >
@@ -117,21 +128,21 @@ export default function CertificationsSection() {
                   ))}
                 </div>
               </div>
-            <div className="mt-6 pt-4 border-t border-gray-100 dark:border-gray-700">
-              <a
-                href={cert.verifyLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full flex items-center justify-center px-4 py-2 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-lg hover:from-blue-700 hover:to-purple-700 transition-colors text-sm font-medium whitespace-nowrap cursor-pointer"
-              >
-                <i className="ri-external-link-line mr-2"></i>
-                Verify Credential
-              </a>
-            </div>
+              <div className="mt-6 pt-4 border-t border-gray-100 dark:border-gray-700">
+                <a
+                  href={cert.verifyLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full flex items-center justify-center px-4 py-2 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-lg hover:from-blue-700 hover:to-purple-700 transition-colors text-sm font-medium whitespace-nowrap cursor-pointer"
+                >
+                  <i className="ri-external-link-line mr-2"></i>
+                  Verify Credential
+                </a>
+              </div>
             </div>
           ))}
         </div>
-        
+
         <div className="mt-16 text-center">
           <div className="inline-flex items-center px-6 py-3 bg-gray-50 dark:bg-gray-900 rounded-full">
             <i className="ri-shield-check-line text-green-600 mr-3 text-xl"></i>
