@@ -90,7 +90,7 @@ export default function HeroSection() {
             Ayyappa Reddy Nandipati
           </h1>
           <p className="mt-6 max-w-[36rem] text-lg leading-7 text-fg-2 md:text-xl md:leading-8">
-            I build React interfaces, Node and Express APIs, and ServiceNow workflows. Most recently a software engineer
+            I build React interfaces, Node and Express APIs, and ServiceNow workflows. Currently a software engineer
             intern at EverUptime Technologies.
           </p>
           <div className="mt-10 flex flex-col gap-3 sm:flex-row">
