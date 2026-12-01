@@ -2,9 +2,7 @@ import { useState } from 'react';
 import Button from '../../../components/base/Button';
 import SectionHeading from '../../../components/base/SectionHeading';
 import universityITIssues from '../../../Images/projects/trackmyissue.png';
-import resuimyimage from '../../../Images/projects/resumifyimg.png';
 import img2048 from '../../../Images/projects/2048.png';
-import imgtrendora from '../../../Images/projects/Trendora.png';
 import imgbikekart from '../../../Images/projects/bikekart-banner.webp';
 import imgportfolio from '../../../Images/projects/portfolioimage.png';
 
@@ -13,7 +11,7 @@ type Project = {
   title: string;
   status?: string;
   description: string;
-  image: string;
+  image?: string;
   category: 'Frontend' | 'Full Stack' | 'ServiceNow';
   technologies: string[];
   liveUrl: string;
@@ -25,37 +23,34 @@ const filters = ['All', 'Frontend', 'Full Stack', 'ServiceNow'] as const;
 const projects: Project[] = [
   {
     id: 1,
-    title: 'Resumify',
-    status: 'In progress',
+    title: 'SmartAttend',
     description:
-      'Resume analyzer that scores a resume for ATS fit, matches skills against a job description, suggests fixes and generates role-specific interview questions with the OpenAI API.',
-    image: resuimyimage,
+      'Face recognition attendance system that marks a whole class from one webcam frame by recognising multiple faces at once, with Admin, Faculty and Student dashboards and CSV or Excel reports.',
+    category: 'Full Stack',
+    technologies: ['React', 'FastAPI', 'OpenCV', 'DeepFace', 'SQLite'],
+    liveUrl: '',
+    githubUrl: 'https://github.com/ayyappareddynandipati/smartattend',
+  },
+  {
+    id: 2,
+    title: 'EaseExam',
+    description:
+      'Exam seating management system built on the MERN stack for 2,000 students. I built the React frontend and its REST API integration.',
     category: 'Full Stack',
     technologies: ['React', 'Node.js', 'Express.js', 'MongoDB'],
     liveUrl: '',
     githubUrl: '',
   },
   {
-    id: 2,
+    id: 3,
     title: 'Portfolio website',
     description:
-      'Earlier React portfolio with home, about, projects, experience, certifications and skills sections, built for fast loads.',
+      'This site, with light and dark themes, built with React, TypeScript and Tailwind CSS and deployed on Vercel.',
     image: imgportfolio,
     category: 'Frontend',
-    technologies: ['React', 'HTML', 'CSS', 'JavaScript'],
-    liveUrl: 'https://ayyappareddy.netlify.app/',
-    githubUrl: 'https://github.com/ayyappareddynandipati/Portfolio',
-  },
-  {
-    id: 3,
-    title: 'Trendora',
-    description:
-      'Responsive fashion storefront with product listings and a shopping flow, built in plain HTML, CSS and JavaScript.',
-    image: imgtrendora,
-    category: 'Frontend',
-    technologies: ['HTML', 'CSS', 'JavaScript', 'Vercel'],
-    liveUrl: 'https://trendorafs.vercel.app/',
-    githubUrl: 'https://github.com/ayyappareddynandipati/Trendora-frontend',
+    technologies: ['React', 'TypeScript', 'Tailwind CSS', 'Vite'],
+    liveUrl: 'https://ayyappareddy.vercel.app/',
+    githubUrl: '',
   },
   {
     id: 4,
@@ -94,7 +89,20 @@ function ProjectCard({ project }: { project: Project }) {
   return (
     <article className="flex flex-col overflow-hidden rounded-2xl border hairline bg-card transition-colors hover:border-fg/[0.16]">
       <div className="aspect-[16/10] overflow-hidden border-b hairline bg-raised">
-        <img src={project.image} alt={project.title} loading="lazy" className="h-full w-full object-cover object-top" />
+        {project.image ? (
+          <img
+            src={project.image}
+            alt={project.title}
+            loading="lazy"
+            className="h-full w-full object-cover object-top"
+          />
+        ) : (
+          <div className="flex h-full w-full flex-col justify-end gap-2 p-6" aria-hidden="true">
+            <span className="font-mono text-xs text-fg-3">{project.title.toLowerCase()}/</span>
+            <span className="text-2xl font-medium text-fg">{project.title}</span>
+            <span className="font-mono text-xs text-accent-ink">{project.technologies.slice(0, 3).join(' + ')}</span>
+          </div>
+        )}
       </div>
 
       <div className="flex flex-1 flex-col p-6">
@@ -128,7 +136,7 @@ function ProjectCard({ project }: { project: Project }) {
               Code
             </a>
           )}
-          {!project.liveUrl && !project.githubUrl && <span className="text-fg-3">Links coming soon</span>}
+          {!project.liveUrl && !project.githubUrl && <span className="text-fg-3">Code not public</span>}
         </div>
       </div>
     </article>
@@ -147,7 +155,7 @@ export default function ProjectsSection() {
           <SectionHeading
             file="projects/"
             title="Projects"
-            lead="Web apps, a full-stack tool in progress and a ServiceNow build"
+            lead="Full-stack apps, frontend builds and a ServiceNow project"
           />
 
           <div
