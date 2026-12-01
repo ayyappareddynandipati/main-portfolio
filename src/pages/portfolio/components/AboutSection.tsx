@@ -23,7 +23,7 @@ const workExperience = [
   {
     position: 'Software Engineer Intern',
     company: 'EverUptime Technologies',
-    period: 'Feb – Apr 2026',
+    period: 'Feb 2026 – Present',
     description:
       'Built reusable UI components in React.js and JavaScript, integrated existing REST APIs into frontend workflows, and debugged issues across the app.',
   },
@@ -110,9 +110,9 @@ export default function AboutSection() {
 
           <div className="flex flex-col justify-center">
             <p className="text-lg leading-8 text-fg">
-              I'm a 2026 B.Tech IT graduate from Aditya University. During my internship at EverUptime Technologies I
-              worked mostly in React and JavaScript, building reusable components and connecting the frontend to
-              existing REST APIs.
+              I'm a 2026 B.Tech IT graduate from Aditya University, now a software engineer intern at EverUptime
+              Technologies. I work mostly in React and JavaScript, building reusable components and connecting the
+              frontend to existing REST APIs.
             </p>
             <p className="mt-6 text-lg leading-8 text-fg-2">
               Alongside web work I spent a year training on ServiceNow at Technical Hub and hold its CSA and CAD
