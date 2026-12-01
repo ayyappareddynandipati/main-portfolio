@@ -2,14 +2,17 @@ import { useTheme } from '../../hooks/useTheme';
 
 export default function ThemeToggle() {
   const { isDarkMode, toggleTheme } = useTheme();
+  const label = isDarkMode ? 'Switch to light mode' : 'Switch to dark mode';
 
   return (
     <button
+      type="button"
       onClick={toggleTheme}
-      className="p-2 rounded-lg bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors cursor-pointer"
-      title={isDarkMode ? 'Switch to light mode' : 'Switch to dark mode'}
+      title={label}
+      aria-label={label}
+      className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-fg-2 transition-colors hover:bg-raised hover:text-fg cursor-pointer"
     >
-      <i className={`${isDarkMode ? 'ri-sun-line' : 'ri-moon-line'} text-lg`}></i>
+      <i className={`${isDarkMode ? 'ri-sun-line' : 'ri-moon-line'} text-[18px] leading-none`} aria-hidden="true"></i>
     </button>
   );
 }
