@@ -5,6 +5,8 @@ import universityITIssues from '../../../Images/projects/trackmyissue.png';
 import img2048 from '../../../Images/projects/2048.png';
 import imgbikekart from '../../../Images/projects/bikekart-banner.webp';
 import imgportfolio from '../../../Images/projects/portfolioimage.png';
+import imgsmartattend from '../../../Images/projects/smartattend.webp';
+import imgeaseexam from '../../../Images/projects/easeexam.webp';
 
 type Project = {
   id: number;
@@ -24,6 +26,7 @@ const projects: Project[] = [
   {
     id: 1,
     title: 'SmartAttend',
+    image: imgsmartattend,
     description:
       'Face recognition attendance system that marks a whole class from one webcam frame by recognising multiple faces at once, with Admin, Faculty and Student dashboards and CSV or Excel reports.',
     category: 'Full Stack',
@@ -34,6 +37,7 @@ const projects: Project[] = [
   {
     id: 2,
     title: 'EaseExam',
+    image: imgeaseexam,
     description:
       'Exam seating management system built on the MERN stack for 2,000 students. I built the React frontend and its REST API integration.',
     category: 'Full Stack',
@@ -141,8 +145,6 @@ export default function ProjectsSection() {
   const [activeFilter, setActiveFilter] = useState<(typeof filters)[number]>('All');
 
   const filtered = activeFilter === 'All' ? projects : projects.filter((p) => p.category === activeFilter);
-  const textOnly = filtered.filter((p) => !p.image);
-  const withImage = filtered.filter((p) => p.image);
 
   return (
     <section id="projects" className="border-t hairline bg-deep/50 py-12 md:py-16">
@@ -178,21 +180,11 @@ export default function ProjectsSection() {
           </div>
         </div>
 
-        {textOnly.length > 0 && (
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-            {textOnly.map((project) => (
-              <ProjectCard key={project.id} project={project} />
-            ))}
-          </div>
-        )}
-
-        {withImage.length > 0 && (
-          <div className={`grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4 ${textOnly.length > 0 ? 'mt-6' : ''}`}>
-            {withImage.map((project) => (
-              <ProjectCard key={project.id} project={project} />
-            ))}
-          </div>
-        )}
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {filtered.map((project) => (
+            <ProjectCard key={project.id} project={project} />
+          ))}
+        </div>
 
         <div className="mt-12">
           <Button variant="secondary" size="md" href="https://github.com/ayyappareddynandipati" external>
