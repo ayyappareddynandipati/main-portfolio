@@ -2,8 +2,6 @@ import Profile from '../../../Images/Image.jpeg';
 import SectionHeading from '../../../components/base/SectionHeading';
 
 const stats = [
-  { value: '748', label: 'LeetCode problems solved' },
-  { value: '1694', label: 'LeetCode contest rating, top 14.7%' },
   { value: '6', label: 'Certifications' },
   { value: '8.35', label: 'B.Tech CGPA' },
 ];
@@ -11,7 +9,7 @@ const stats = [
 const skillGroups = [
   { title: 'Frontend', skills: ['React.js', 'JavaScript (ES6+)', 'HTML5', 'CSS3'] },
   { title: 'Backend and data', skills: ['Node.js', 'Express.js', 'MongoDB', 'SQL'] },
-  { title: 'Languages', skills: ['C', 'C++', 'Java', 'Python'] },
+  { title: 'Languages', skills: ['C++', 'Java', 'Python'] },
   { title: 'Platforms and tools', skills: ['ServiceNow', 'Git', 'GitHub', 'VS Code'] },
   {
     title: 'Fundamentals',
@@ -28,18 +26,11 @@ const workExperience = [
       'Built reusable UI components in React.js and JavaScript, integrated existing REST APIs into frontend workflows, and debugged issues across the app.',
   },
   {
-    position: 'ServiceNow Trainee',
-    company: 'Technical Hub',
-    period: 'Jan 2025 – Jan 2026',
-    description:
-      'Trained on the ServiceNow platform and earned the Certified System Administrator and Certified Application Developer certifications.',
-  },
-  {
     position: 'Programming Intern',
     company: 'Technical Hub',
     period: 'Aug – Dec 2024',
     description:
-      'Built modular Java programs using inheritance, polymorphism, interfaces and exception handling, and mentored 300+ students in C and C++.',
+      'Built modular Java programs using inheritance, polymorphism, interfaces and exception handling, and mentored 300+ students in C++.',
   },
 ];
 
@@ -96,7 +87,7 @@ function Timeline({
 
 export default function AboutSection() {
   return (
-    <section id="about" className="border-t hairline py-24 md:py-32">
+    <section id="about" className="border-t hairline py-16 md:py-20">
       <div className="mx-auto max-w-6xl px-6">
         <SectionHeading file="about.md" title="About" />
 
@@ -115,12 +106,12 @@ export default function AboutSection() {
               frontend to existing REST APIs.
             </p>
             <p className="mt-6 text-lg leading-8 text-fg-2">
-              Alongside web work I spent a year training on ServiceNow at Technical Hub and hold its CSA and CAD
+              I also hold the ServiceNow Certified System Administrator and Certified Application Developer
               certifications. I'm looking for a full-stack or frontend role in Hyderabad or remote, and can join
               immediately.
             </p>
 
-            <dl className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border hairline bg-fg/[0.08] sm:grid-cols-4">
+            <dl className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border hairline bg-fg/[0.08]">
               {stats.map((s) => (
                 <div key={s.label} className="bg-card p-5">
                   <dd className="text-[28px] font-medium leading-none text-fg tabular">{s.value}</dd>
