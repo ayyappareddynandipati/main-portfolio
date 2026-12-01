@@ -87,7 +87,7 @@ function Timeline({
 
 export default function AboutSection() {
   return (
-    <section id="about" className="border-t hairline py-12 md:py-16">
+    <section id="about" className="border-t hairline py-5">
       <div className="mx-auto max-w-6xl px-6">
         <SectionHeading file="about.md" title="About" />
 
