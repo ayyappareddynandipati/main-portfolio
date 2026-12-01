@@ -8,7 +8,7 @@ import ContactSection from './components/ContactSection';
 
 export default function Portfolio() {
   return (
-    <div className="min-h-screen bg-white dark:bg-gray-900 transition-colors">
+    <div className="min-h-screen bg-bg text-fg">
       <Header />
       <main>
         <HeroSection />

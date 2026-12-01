@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import Button from '../../../components/base/Button';
+import SectionHeading from '../../../components/base/SectionHeading';
 import universityITIssues from '../../../Images/projects/trackmyissue.png';
 import resuimyimage from '../../../Images/projects/resumifyimg.png';
 import img2048 from '../../../Images/projects/2048.png';
@@ -7,188 +8,182 @@ import imgtrendora from '../../../Images/projects/Trendora.png';
 import imgbikekart from '../../../Images/projects/bikekart-banner.webp';
 import imgportfolio from '../../../Images/projects/portfolioimage.png';
 
+type Project = {
+  id: number;
+  title: string;
+  status?: string;
+  description: string;
+  image: string;
+  category: 'Frontend' | 'Full Stack' | 'ServiceNow';
+  technologies: string[];
+  liveUrl: string;
+  githubUrl: string;
+};
+
+const filters = ['All', 'Frontend', 'Full Stack', 'ServiceNow'] as const;
+
+const projects: Project[] = [
+  {
+    id: 1,
+    title: 'Resumify',
+    status: 'In progress',
+    description:
+      'Resume analyzer that scores a resume for ATS fit, matches skills against a job description, suggests fixes and generates role-specific interview questions with the OpenAI API.',
+    image: resuimyimage,
+    category: 'Full Stack',
+    technologies: ['React', 'Node.js', 'Express.js', 'MongoDB'],
+    liveUrl: '',
+    githubUrl: '',
+  },
+  {
+    id: 2,
+    title: 'Portfolio website',
+    description:
+      'Earlier React portfolio with home, about, projects, experience, certifications and skills sections, built for fast loads.',
+    image: imgportfolio,
+    category: 'Frontend',
+    technologies: ['React', 'HTML', 'CSS', 'JavaScript'],
+    liveUrl: 'https://ayyappareddy.netlify.app/',
+    githubUrl: 'https://github.com/ayyappareddynandipati/Portfolio',
+  },
+  {
+    id: 3,
+    title: 'Trendora',
+    description:
+      'Responsive fashion storefront with product listings and a shopping flow, built in plain HTML, CSS and JavaScript.',
+    image: imgtrendora,
+    category: 'Frontend',
+    technologies: ['HTML', 'CSS', 'JavaScript', 'Vercel'],
+    liveUrl: 'https://trendorafs.vercel.app/',
+    githubUrl: 'https://github.com/ayyappareddynandipati/Trendora-frontend',
+  },
+  {
+    id: 4,
+    title: 'Bikekart',
+    description: 'Bike showroom site with dynamic sections and a responsive layout.',
+    image: imgbikekart,
+    category: 'Frontend',
+    technologies: ['HTML', 'CSS', 'JavaScript', 'Vercel'],
+    liveUrl: 'https://bikekart.vercel.app/',
+    githubUrl: 'https://github.com/ayyappareddynandipati/BikeKart',
+  },
+  {
+    id: 5,
+    title: '2048',
+    description: 'The 2048 sliding-tile puzzle, playable in the browser.',
+    image: img2048,
+    category: 'Frontend',
+    technologies: ['HTML', 'CSS', 'JavaScript', 'Vercel'],
+    liveUrl: 'https://2048-sage-sigma.vercel.app/',
+    githubUrl: 'https://github.com/ayyappareddynandipati/2048-game',
+  },
+  {
+    id: 6,
+    title: 'Track My Issue',
+    description:
+      'Campus IT helpdesk built on ServiceNow, covering core ITSM workflows, automation, task boards and a Virtual Agent.',
+    image: universityITIssues,
+    category: 'ServiceNow',
+    technologies: ['ITSM', 'Visual Task Boards', 'Virtual Agent'],
+    liveUrl: '',
+    githubUrl: 'https://github.com/ayyappareddynandipati/track-my-issue-servicenow',
+  },
+];
+
+function ProjectCard({ project }: { project: Project }) {
+  return (
+    <article className="flex flex-col overflow-hidden rounded-2xl border hairline bg-card transition-colors hover:border-fg/[0.16]">
+      <div className="aspect-[16/10] overflow-hidden border-b hairline bg-raised">
+        <img src={project.image} alt={project.title} loading="lazy" className="h-full w-full object-cover object-top" />
+      </div>
+
+      <div className="flex flex-1 flex-col p-6">
+        <div className="flex items-baseline justify-between gap-4">
+          <h3 className="text-lg font-medium text-fg">{project.title}</h3>
+          <span className="font-mono text-xs text-fg-3">{project.status ?? project.category}</span>
+        </div>
+        <p className="mt-3 text-[15px] leading-6 text-fg-2">{project.description}</p>
+        <p className="mt-4 font-mono text-xs leading-5 text-fg-3">{project.technologies.join(' · ')}</p>
+
+        <div className="mt-auto flex items-center gap-4 pt-6 text-sm">
+          {project.liveUrl && (
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 font-medium text-accent-ink transition-colors hover:text-fg"
+            >
+              Live site
+              <i className="ri-arrow-right-up-line text-[16px] leading-none" aria-hidden="true"></i>
+            </a>
+          )}
+          {project.githubUrl && (
+            <a
+              href={project.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-fg-2 transition-colors hover:text-fg"
+            >
+              <i className="ri-github-line text-[16px] leading-none" aria-hidden="true"></i>
+              Code
+            </a>
+          )}
+          {!project.liveUrl && !project.githubUrl && <span className="text-fg-3">Links coming soon</span>}
+        </div>
+      </div>
+    </article>
+  );
+}
+
 export default function ProjectsSection() {
-  const [activeFilter, setActiveFilter] = useState('All');
+  const [activeFilter, setActiveFilter] = useState<(typeof filters)[number]>('All');
 
-  const filters = ['All', 'Frontend', 'Full Stack', 'ServiceNow'];
-
-  const projects = [
-    {
-      id: 1,
-      title: 'Resumify ( Under Development )',
-      description:
-        'AI-powered resume analyzer with ATS-based scoring, skill match, improvement tips, and JD-specific question generation using OpenAI.',
-      image: resuimyimage,
-      category: 'Full Stack',
-      technologies: ['React', 'Node.js', 'Express.js', 'MongoDB'],
-      liveUrl: '',
-      githubUrl: '',
-    },
-    {
-      id: 2,
-      title: 'Portfolio Website',
-      description:
-        'Modern React portfolio with Home, About, Projects, Experience, Certifications, and Skills designed for performance and clean UI.',
-      image: imgportfolio,
-      category: 'Frontend',
-      technologies: ['React', 'HTML', 'CSS', 'JavaScript'],
-      liveUrl: 'https://ayyappareddy.netlify.app/',
-      githubUrl: 'https://github.com/ayyappareddynandipati/Portfolio',
-    },
-    {
-      id: 3,
-      title: 'Trendora',
-      description:
-        'Responsive fashion store built with HTML, CSS, and JavaScript — combining modern UI with smooth shopping experience.',
-      image: imgtrendora,
-      category: 'Frontend',
-      technologies: ['HTML', 'CSS', 'Javascript', 'Vercel'],
-      liveUrl: 'https://trendorafs.vercel.app/',
-      githubUrl: 'https://github.com/ayyappareddynandipati/Trendora-frontend',
-    },
-    {
-      id: 4,
-      title: 'Bikekart',
-      description:
-        'A stylish bike showroom web app featuring dynamic sections, responsive design, and an engaging user experience.',
-      image: imgbikekart,
-      category: 'Frontend',
-      technologies: ['HTML', 'CSS', 'Javascript', 'Vercel'],
-      liveUrl: 'https://bikekart.vercel.app/',
-      githubUrl: 'https://github.com/ayyappareddynandipati/BikeKart',
-    },
-    {
-      id: 5,
-      title: 'Game 2048',
-      description:
-        'Merge numbers, strategize moves, and reach the legendary 2048 tile. Simple to play, hard to master – a perfect blend of logic and fun!',
-      image: img2048,
-      category: 'Frontend',
-      technologies: ['HTML', 'CSS', 'Javascript', 'Vercel'],
-      liveUrl: 'https://2048-sage-sigma.vercel.app/',
-      githubUrl: 'https://github.com/ayyappareddynandipati/2048-game',
-    },
-    {
-      id: 6,
-      title: 'Track My Issue',
-      description:
-        'Simulated a real-time campus IT helpdesk using ServiceNow, showcasing core ITSM workflows, automation, and visual dashboards',
-      image: universityITIssues,
-      category: 'ServiceNow',
-      technologies: ['ITSM', 'Visual Task Boards', 'Virtual Agent'],
-      liveUrl: '',
-      githubUrl: 'https://github.com/ayyappareddynandipati/track-my-issue-servicenow',
-    },
-  ];
-
-  const filteredProjects =
-    activeFilter === 'All' ? projects : projects.filter((project) => project.category === activeFilter);
+  const filtered = activeFilter === 'All' ? projects : projects.filter((p) => p.category === activeFilter);
 
   return (
-    <section id="projects" className="py-20 bg-gray-50 dark:bg-gray-900">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl font-bold text-gray-900 dark:text-white mb-4">Featured Projects</h2>
-          <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
-            A showcase of my recent work and creative solutions
-          </p>
-        </div>
+    <section id="projects" className="border-t hairline bg-deep/50 py-24 md:py-32">
+      <div className="mx-auto max-w-6xl px-6">
+        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <SectionHeading
+            file="projects/"
+            title="Projects"
+            lead="Web apps, a full-stack tool in progress and a ServiceNow build"
+          />
 
-        <div className="flex justify-center mb-12">
-          <div className="flex flex-wrap gap-4">
-            {filters.map((filter) => (
+          <div
+            role="tablist"
+            aria-label="Filter projects"
+            className="mb-12 inline-flex w-fit flex-wrap gap-1 rounded-xl border hairline bg-card p-1"
+          >
+            {filters.map((f) => (
               <button
-                key={filter}
-                onClick={() => setActiveFilter(filter)}
-                className={`px-6 py-3 rounded-full font-medium transition-all cursor-pointer whitespace-nowrap ${
-                  activeFilter === filter
-                    ? 'bg-blue-600 text-white shadow-lg'
-                    : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700'
+                key={f}
+                type="button"
+                role="tab"
+                aria-selected={activeFilter === f}
+                onClick={() => setActiveFilter(f)}
+                className={`h-8 rounded-lg px-3 text-sm transition-colors cursor-pointer ${
+                  activeFilter === f
+                    ? 'bg-raised text-fg shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]'
+                    : 'text-fg-2 hover:text-fg'
                 }`}
               >
-                {filter}
+                {f}
               </button>
             ))}
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {filteredProjects.map((project) => (
-            <div
-              key={project.id}
-              className="bg-white dark:bg-gray-800 rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300 group"
-            >
-              <div className="relative overflow-hidden">
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  className="w-full h-48 object-cover object-top group-hover:scale-105 transition-transform duration-300"
-                />
-                <div className="absolute top-4 right-4">
-                  <span className="px-3 py-1 bg-blue-600 text-white rounded-full text-sm font-medium">
-                    {project.category}
-                  </span>
-                </div>
-              </div>
-
-              <div className="p-6">
-                <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-3">{project.title}</h3>
-                <p className="text-gray-600 dark:text-gray-300 mb-4 line-clamp-3">{project.description}</p>
-                <div className="flex flex-wrap gap-2 mb-6">
-                  {project.technologies.map((tech, index) => (
-                    <span
-                      key={index}
-                      className="px-3 py-1 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-full text-sm"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-                <div className="flex gap-4">
-                  <button
-                    disabled={!project.liveUrl}
-                    className={`flex-1 flex items-center justify-center px-4 py-2 ${
-                      project.liveUrl
-                        ? 'bg-blue-600 hover:bg-blue-700 cursor-pointer'
-                        : 'bg-gray-400 cursor-not-allowed'
-                    } text-white rounded-lg transition-colors whitespace-nowrap`}
-                    onClick={() => {
-                      if (project.liveUrl) {
-                        window.open(project.liveUrl, '_blank', 'noopener,noreferrer');
-                      }
-                    }}
-                  >
-                    <i className="ri-external-link-line mr-2"></i>
-                    Live Demo
-                  </button>
-                  <button
-                    disabled={!project.githubUrl}
-                    onClick={() => {
-                      if (project.githubUrl) {
-                        window.open(project.githubUrl, '_blank', 'noopener,noreferrer');
-                      }
-                    }}
-                    className={`flex items-center justify-center px-4 py-2 border-2 rounded-lg transition-colors whitespace-nowrap ${
-                      project.githubUrl
-                        ? 'border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:border-blue-600 hover:text-blue-600 dark:hover:border-blue-400 dark:hover:text-blue-400 cursor-pointer'
-                        : 'border-gray-300 text-gray-400 cursor-not-allowed'
-                    }`}
-                  >
-                    <i className="ri-github-line text-lg"></i>
-                  </button>
-                </div>
-              </div>
-            </div>
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {filtered.map((project) => (
+            <ProjectCard key={project.id} project={project} />
           ))}
         </div>
-        <div className="text-center mt-12">
-          <Button
-            variant="outline"
-            size="lg"
-            onClick={() => window.open('https://github.com/ayyappareddynandipati', '_blank', 'noopener,noreferrer')}
-          >
-            <i className="ri-github-line mr-2"></i>
-            View More on GitHub
+
+        <div className="mt-12">
+          <Button variant="secondary" size="md" href="https://github.com/ayyappareddynandipati" external>
+            <i className="ri-github-line text-[18px] leading-none text-fg-2" aria-hidden="true"></i>
+            More on GitHub
           </Button>
         </div>
       </div>
