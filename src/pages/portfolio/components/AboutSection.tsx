@@ -87,7 +87,7 @@ function Timeline({
 
 export default function AboutSection() {
   return (
-    <section id="about" className="border-t hairline py-16 md:py-20">
+    <section id="about" className="border-t hairline py-12 md:py-16">
       <div className="mx-auto max-w-6xl px-6">
         <SectionHeading file="about.md" title="About" />
 
@@ -122,7 +122,7 @@ export default function AboutSection() {
           </div>
         </div>
 
-        <div className="mt-24">
+        <div className="mt-16">
           <h3 className="mb-6 text-lg font-medium text-fg">Technical skills</h3>
           <dl className="divide-y divide-fg/[0.08] border-y hairline">
             {skillGroups.map((g) => (
@@ -134,7 +134,7 @@ export default function AboutSection() {
           </dl>
         </div>
 
-        <div className="mt-24 grid grid-cols-1 gap-16 lg:grid-cols-2">
+        <div className="mt-16 grid grid-cols-1 gap-16 lg:grid-cols-2">
           <Timeline
             title="Experience"
             items={workExperience.map((j) => ({

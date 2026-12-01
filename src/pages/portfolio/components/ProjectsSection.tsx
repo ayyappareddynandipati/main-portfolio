@@ -88,22 +88,16 @@ const projects: Project[] = [
 function ProjectCard({ project }: { project: Project }) {
   return (
     <article className="flex flex-col overflow-hidden rounded-2xl border hairline bg-card transition-colors hover:border-fg/[0.16]">
-      <div className="aspect-[16/10] overflow-hidden border-b hairline bg-raised">
-        {project.image ? (
+      {project.image && (
+        <div className="aspect-[16/10] overflow-hidden border-b hairline bg-raised">
           <img
             src={project.image}
             alt={project.title}
             loading="lazy"
             className="h-full w-full object-cover object-top"
           />
-        ) : (
-          <div className="flex h-full w-full flex-col justify-end gap-2 p-6" aria-hidden="true">
-            <span className="font-mono text-xs text-fg-3">{project.title.toLowerCase()}/</span>
-            <span className="text-2xl font-medium text-fg">{project.title}</span>
-            <span className="font-mono text-xs text-accent-ink">{project.technologies.slice(0, 3).join(' + ')}</span>
-          </div>
-        )}
-      </div>
+        </div>
+      )}
 
       <div className="flex flex-1 flex-col p-6">
         <div className="flex items-baseline justify-between gap-4">
@@ -147,9 +141,11 @@ export default function ProjectsSection() {
   const [activeFilter, setActiveFilter] = useState<(typeof filters)[number]>('All');
 
   const filtered = activeFilter === 'All' ? projects : projects.filter((p) => p.category === activeFilter);
+  const textOnly = filtered.filter((p) => !p.image);
+  const withImage = filtered.filter((p) => p.image);
 
   return (
-    <section id="projects" className="border-t hairline bg-deep/50 py-16 md:py-20">
+    <section id="projects" className="border-t hairline bg-deep/50 py-12 md:py-16">
       <div className="mx-auto max-w-6xl px-6">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <SectionHeading
@@ -161,7 +157,7 @@ export default function ProjectsSection() {
           <div
             role="tablist"
             aria-label="Filter projects"
-            className="mb-10 inline-flex w-fit flex-wrap gap-1 rounded-xl border hairline bg-card p-1"
+            className="mb-8 inline-flex w-fit flex-wrap gap-1 rounded-xl border hairline bg-card p-1"
           >
             {filters.map((f) => (
               <button
@@ -182,11 +178,21 @@ export default function ProjectsSection() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((project) => (
-            <ProjectCard key={project.id} project={project} />
-          ))}
-        </div>
+        {textOnly.length > 0 && (
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+            {textOnly.map((project) => (
+              <ProjectCard key={project.id} project={project} />
+            ))}
+          </div>
+        )}
+
+        {withImage.length > 0 && (
+          <div className={`grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4 ${textOnly.length > 0 ? 'mt-6' : ''}`}>
+            {withImage.map((project) => (
+              <ProjectCard key={project.id} project={project} />
+            ))}
+          </div>
+        )}
 
         <div className="mt-12">
           <Button variant="secondary" size="md" href="https://github.com/ayyappareddynandipati" external>
