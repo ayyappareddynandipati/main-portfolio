@@ -51,7 +51,7 @@ export default function ContactSection() {
   };
 
   return (
-    <section id="contact" className="border-t hairline bg-deep/50 py-12 md:py-16">
+    <section id="contact" className="border-t hairline bg-deep/50 py-5">
       <div className="mx-auto max-w-6xl px-6">
         <SectionHeading
           file="contact.ts"

@@ -147,7 +147,7 @@ export default function ProjectsSection() {
   const filtered = activeFilter === 'All' ? projects : projects.filter((p) => p.category === activeFilter);
 
   return (
-    <section id="projects" className="border-t hairline bg-deep/50 py-12 md:py-16">
+    <section id="projects" className="border-t hairline bg-deep/50 py-5">
       <div className="mx-auto max-w-6xl px-6">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <SectionHeading

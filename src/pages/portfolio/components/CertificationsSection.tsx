@@ -70,7 +70,7 @@ const certifications = [
 
 export default function CertificationsSection() {
   return (
-    <section id="certifications" className="border-t hairline py-12 md:py-16">
+    <section id="certifications" className="border-t hairline py-5">
       <div className="mx-auto max-w-6xl px-6">
         <SectionHeading file="certifications/" title="Certifications" />
 
