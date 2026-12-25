@@ -2,5 +2,42 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "framework": "vite",
+  "redirects": [
+    {
+      "source": "/assets/ServiceNow_Certified_System_Administrator-DaOjzehy.pdf",
+      "destination": "/certificates/servicenow-csa.pdf",
+      "permanent": false
+    },
+    {
+      "source": "/assets/ServiceNow_Certified_Application_Developer-BHWc8VJT.pdf",
+      "destination": "/certificates/servicenow-cad.pdf",
+      "permanent": false
+    },
+    {
+      "source": "/assets/Red_Hat_Certified_System_Administrator-ECA6-AiQ.pdf",
+      "destination": "/certificates/red-hat-rhcsa.pdf",
+      "permanent": false
+    },
+    {
+      "source": "/assets/IT_Specialist_JAVA-Bxd_RE-g.pdf",
+      "destination": "/certificates/it-specialist-java.pdf",
+      "permanent": false
+    },
+    {
+      "source": "/assets/IT_Specialist_Python-TJEgdHmW.pdf",
+      "destination": "/certificates/it-specialist-python.pdf",
+      "permanent": false
+    },
+    {
+      "source": "/assets/IT_Specialist_HTML_CSS-DDLdhdc6.pdf",
+      "destination": "/certificates/it-specialist-html-css.pdf",
+      "permanent": false
+    },
+    {
+      "source": "/assets/Ayyappareddynandipati_Resume-CGgLj8Gt.pdf",
+      "destination": "/Ayyappa-Reddy-Nandipati-Resume.pdf",
+      "permanent": false
+    }
+  ],
   "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
 }

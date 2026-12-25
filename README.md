@@ -1,107 +1,42 @@
-# Ayyappa Reddy — Developer Portfolio
+# Ayyappa Reddy Nandipati | Portfolio
 
-Personal portfolio website with my projects, certifications, resume and a contact form, built with React, TypeScript and Tailwind CSS.
+My portfolio website, with my projects, certificates and resume in one place.
 
-[![CI](https://github.com/ayyappareddynandipati/main-portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/ayyappareddynandipati/main-portfolio/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3-06B6D4?logo=tailwindcss&logoColor=white)
-![Vite](https://img.shields.io/badge/Vite-7-646CFF?logo=vite&logoColor=white)
+**[View live site](https://ayyappareddy.vercel.app)** · **[Resume](https://ayyappareddy.vercel.app/Ayyappa-Reddy-Nandipati-Resume.pdf)** · **[LinkedIn](https://www.linkedin.com/in/ayyappareddynandipati)**
 
-**Live demo:** https://ayyappareddy.vercel.app
+![Portfolio preview](public/og-image.png)
 
-<!-- TODO: add a full-page screenshot as docs/screenshots/home.png, then uncomment: -->
-<!-- ![Portfolio home page](docs/screenshots/home.png) -->
+## Projects
 
-## Problem → Solution
-
-- **Problem:** Recruiters need one place to see a fresher's projects, certifications and resume quickly.
-- **Solution:** A single-page portfolio with About, Projects, Certifications and Contact sections, plus a downloadable resume.
-- **Result:** Deployed on Vercel and linked from my GitHub profile.
+| Project         | What it does                                      | Links                                                                                                                 |
+| --------------- | ------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| ClassGlance     | Marks attendance for a whole class from one photo | [Live](https://classglance.vercel.app/) · [Code](https://github.com/ayyappareddynandipati/classglance)                |
+| ExamGrid        | Plans exam seats and shows live room status       | [Live](https://examgrid-brown.vercel.app/) · [Code](https://github.com/ayyappareddynandipati/examgrid)                |
+| Invoice Checker | AI reads an invoice, then fixed rules check it    | [Live](https://invoice-checker-l0ys.onrender.com/) · [Code](https://github.com/ayyappareddynandipati/invoice-checker) |
+| Track My Issue  | Campus IT helpdesk on ServiceNow                  | [Code](https://github.com/ayyappareddynandipati/track-my-issue-servicenow)                                            |
 
 ## Features
 
-- Hero, About, Projects, Certifications and Contact sections
-- Project cards with screenshots (Track My Issue, Trendora, BikeKart, Game 2048 and more)
-- Certificate previews for ServiceNow CSA, ServiceNow CAD and RHCSA
-- Contact form that sends messages through Web3Forms
-- Light/dark theme toggle that remembers your choice
-- Downloadable resume (PDF)
-
-## Tech Stack
-
-React 19 · TypeScript · Vite 7 · Tailwind CSS 3 · React Router 7 · i18next · Vitest · React Testing Library · ESLint · Prettier · GitHub Actions · Vercel
-
-## Architecture
-
-```mermaid
-flowchart LR
-    User((Visitor)) --> Vercel["Vercel (static hosting)"]
-    Vercel --> SPA["React SPA (Vite build)"]
-    SPA --> Router["React Router: home and 404"]
-    Router --> Sections["Hero · About · Projects · Certifications · Contact"]
-    Sections -- "contact form" --> W3F["Web3Forms API"]
-    Sections -- "theme" --> LS[("localStorage")]
-```
-
-## Getting Started
-
-```bash
-git clone https://github.com/ayyappareddynandipati/main-portfolio.git
-cd main-portfolio
-npm install
-npm run dev        # http://localhost:3000
-npm run build      # production build in dist/
-```
-
-No environment variables are required.
-
-## Testing
-
-```bash
-npm run lint
-npm run format:check
-npm test           # Vitest + React Testing Library
-```
-
-CI runs lint, the format check, tests and the build on every push and pull request.
-
-## Deployment
-
-Deployed on Vercel. `vercel.json` sets the build command, the output folder (`dist`) and a rewrite so client-side routes load correctly. Every push to `main` redeploys the site automatically.
+- Works on phones, tablets and computers
+- Light and dark mode that remembers your choice
+- Project filter, and certificates you can open as PDFs
+- Contact form that sends messages to my email
+- Lint, tests and build run automatically on every push
 
 ## Folder Structure
 
 ```
-main-portfolio/
-├── .github/workflows/ci.yml
-├── src/
-│   ├── __tests__/            # Vitest + RTL tests
-│   ├── Certificates/         # Certificate PDFs and badges
-│   ├── Images/               # Profile photo and project screenshots
-│   ├── components/           # Header, Footer, Button, ThemeToggle
-│   ├── hooks/                # useTheme
-│   ├── i18n/                 # i18next setup
-│   ├── pages/
-│   │   ├── portfolio/        # Portfolio page and its sections
-│   │   └── NotFound.tsx
-│   ├── router/
-│   └── main.tsx
-├── index.html
-├── vercel.json
-└── vite.config.ts
+public/          Resume, certificates and icons
+src/
+├── __tests__/   Tests
+├── assets/      Pictures and badges
+├── components/  Header, Footer, Button
+├── data/        Projects, skills, certificates and links
+├── hooks/       Light and dark mode
+├── pages/       Portfolio page and 404 page
+└── router/      Page routes
 ```
 
-## Future Improvements
+## License
 
-- Add live demo links to every project card
-- Add SmartAttend to the Projects section
-- Compress large images to speed up first load
-
-## Author
-
-**Ayyappa Reddy Nandipati**, Full Stack Developer · ServiceNow CSA & CAD
-[Portfolio](https://ayyappareddy.vercel.app) · [LinkedIn](https://www.linkedin.com/in/ayyappareddynandipati) · [ayyappareddynandipati@gmail.com](mailto:ayyappareddynandipati@gmail.com)
-
-Licensed under the [MIT License](LICENSE).
+[MIT](LICENSE)

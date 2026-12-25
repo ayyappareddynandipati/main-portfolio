@@ -14,19 +14,19 @@
     --raised: 236 239 244;
     --fg: 17 24 39;
     --fg-2: 75 85 101;
-    --fg-3: 107 116 135;
+    --fg-3: 95 104 122;
     --accent: 36 83 214;
     --accent-ink: 36 83 214;
     --on-accent: 255 255 255;
     --primary: 17 24 39;
     --on-primary: 255 255 255;
-    --positive: 22 163 74;
+    --positive: 20 120 57;
 
     /* syntax colors, used inside the editor moment only */
     --syn-key: 36 83 214;
     --syn-str: 21 128 61;
     --syn-num: 180 83 9;
-    --syn-com: 107 116 135;
+    --syn-com: 95 104 122;
     --syn-kw: 124 58 237;
 
     color-scheme: light;

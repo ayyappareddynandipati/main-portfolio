@@ -1,0 +1,113 @@
+import { useState } from 'react';
+import Button from '../../../components/ui/Button';
+import SectionHeading from '../../../components/ui/SectionHeading';
+import { GITHUB_URL } from '../../../data/links';
+import { projects } from '../../../data/projects';
+
+const filters = ['All', 'Full Stack', 'ServiceNow'];
+
+function ProjectCard({ project }) {
+  return (
+    <article className="flex flex-col overflow-hidden rounded-2xl border hairline bg-card transition-colors hover:border-fg/[0.16]">
+      {project.image && (
+        <div className="aspect-[16/10] overflow-hidden border-b hairline bg-raised">
+          <img
+            src={project.image}
+            alt={project.title}
+            loading="lazy"
+            className="h-full w-full object-cover object-top"
+          />
+        </div>
+      )}
+
+      <div className="flex flex-1 flex-col p-6">
+        <div className="flex items-baseline justify-between gap-4">
+          <h3 className="text-lg font-medium text-fg">{project.title}</h3>
+          <span className="font-mono text-xs text-fg-3">{project.status ?? project.category}</span>
+        </div>
+        <p className="mt-3 text-[15px] leading-6 text-fg-2">{project.description}</p>
+        {project.teamNote && <p className="mt-3 text-[15px] font-medium leading-6 text-fg">{project.teamNote}</p>}
+        {project.myPart && <p className="mt-1 text-[15px] leading-6 text-fg-2">{project.myPart}</p>}
+        <p className="mt-4 font-mono text-xs leading-5 text-fg-3">{project.technologies.join(' · ')}</p>
+        {project.demoNote && <p className="mt-2 font-mono text-xs text-positive">{project.demoNote}</p>}
+
+        <div className="-mb-3 mt-auto flex items-center gap-4 pt-3 text-sm lg:mb-0 lg:pt-6">
+          {project.liveUrl && (
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-11 items-center gap-1 lg:min-h-0 font-medium text-accent-ink transition-colors hover:text-fg"
+            >
+              Live site
+              <i className="ri-arrow-right-up-line text-[16px] leading-none" aria-hidden="true"></i>
+            </a>
+          )}
+          {project.githubUrl && (
+            <a
+              href={project.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-11 items-center gap-1 lg:min-h-0 text-fg-2 transition-colors hover:text-fg"
+            >
+              <i className="ri-github-line text-[16px] leading-none" aria-hidden="true"></i>
+              Code
+            </a>
+          )}
+          {!project.liveUrl && !project.githubUrl && <span className="text-fg-3">Code not public</span>}
+        </div>
+      </div>
+    </article>
+  );
+}
+
+export default function ProjectsSection() {
+  const [activeFilter, setActiveFilter] = useState('All');
+
+  const filtered = activeFilter === 'All' ? projects : projects.filter((p) => p.category === activeFilter);
+
+  return (
+    <section id="projects" className="border-t hairline bg-deep/50 pb-10 pt-6 md:pb-12">
+      <div className="mx-auto max-w-6xl px-6">
+        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <SectionHeading title="Projects" lead="Three full-stack apps and one ServiceNow project" />
+
+          <div
+            role="group"
+            aria-label="Filter projects"
+            className="mb-8 inline-flex w-fit flex-wrap gap-1 rounded-xl border hairline bg-card p-1"
+          >
+            {filters.map((f) => (
+              <button
+                key={f}
+                type="button"
+                aria-pressed={activeFilter === f}
+                onClick={() => setActiveFilter(f)}
+                className={`h-11 rounded-lg px-3 text-sm transition-colors cursor-pointer lg:h-8 ${
+                  activeFilter === f
+                    ? 'bg-raised text-fg shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]'
+                    : 'text-fg-2 hover:text-fg'
+                }`}
+              >
+                {f}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-2">
+          {filtered.map((project) => (
+            <ProjectCard key={project.id} project={project} />
+          ))}
+        </div>
+
+        <div className="mt-12">
+          <Button variant="secondary" size="md" href={GITHUB_URL} external>
+            <i className="ri-github-line text-[18px] leading-none text-fg-2" aria-hidden="true"></i>
+            More on GitHub
+          </Button>
+        </div>
+      </div>
+    </section>
+  );
+}
